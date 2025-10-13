@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.5/babel.min.js"></script>
+</head>
+<body>
+    <id id="d1"></id>
+    <script type="text/babel">
+     function Students(){   
+var [students,fun] = React.useState(
+    [
+      {
+        "firstname":'Ravi',
+        "lastname":'Sastri',
+        "gender":'male'
+      },
+      {
+        "firstname":'Sachin',
+        "lastname":'Tendulkar',
+        "gender":'male'
+      },
+      {
+        "firstname":'Mithali',
+        "lastname":'Raj',
+        "gender":'female'
+      },
+      {
+        "firstname":'Rohit',
+        "lastname":'Sharma',
+        "gender":'male'
+      },
+      {
+        "firstname":'Smriti',
+        "lastname":'Mandhana',
+        "gender":'female'
+      },
+      {
+        "firstname":'Virat',
+        "lastname":'Kohli',
+        "gender":'male'
+      },
+    ]);
+    // action
+      function sortByFirstname(){
+        var temp=[...students];
+        temp.sort(function(a,b){
+          if(a.firstname>b.firstname){return 1}
+           else{return -1}
+        })
+         fun([...temp])
+      }
+      function sortByLastname(){
+        var temp=[...students];
+        temp.sort(function(a,b){
+          if(a.lastname>b.lastname){return 1}
+           else{return -1}
+        })
+         fun([...temp])
+      }
+      function sortByGender(){
+        var temp=[...students];
+        temp.sort(function(a,b){
+          if(a.gender>b.gender){return 1}
+           else{return -1}
+        })
+         fun([...temp])
+      }
+
+      // ui
+      return(
+        <div>
+         <h2>Students Here:</h2>   
+        <table border="2pxsolid">
+        <thead>
+          <tr>
+            <th onClick= {()=>{sortByFirstname()}}>FirstName</th>
+            <th onClick= {()=>{sortByLastname()}}>LastName</th>
+            <th onClick= {()=>{sortByGender()}}>Gender</th>
+            </tr>  
+    </thead>
+    <tbody>
+        {
+            students.map((student)=>{
+              return(
+              <tr>
+                 <td>{student.firstname}</td> 
+                 <td>{student.lastname}</td>  
+                 <td>{student.gender}</td>   
+             </tr>
+            )
+            })
+        }
+        </tbody>
+  </table>     
+</div>
+    )
+}    
+    ReactDOM.render(<Students/>,document.getElementById("d1"))
+</script>
+</body>
+</html>
