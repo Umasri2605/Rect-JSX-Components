@@ -21,11 +21,11 @@
        var[i,setI]=React.useState(0)
        //action
        function prev(){
-         setI(i-1)
+         setI((i-1+images.length) % images.length);
          
        }
        function next(){
-        setI(i+1)
+        setI((i+1) % images.length);
        }
        //ui
        return (
